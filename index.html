@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fancy Product Cards</title>
+<style>
+  /* Reset & Body */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f1a;
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    gap: 30px;
+    padding: 50px 20px;
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+  body.light { background: #f0f4f8; color: #111; }
+
+  /* Theme Toggle */
+  .toggle-theme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255,75,43,0.6);
+    transition: all 0.3s ease;
+  }
+  .toggle-theme:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(255,75,43,0.8); }
+
+  /* Card Container */
+  #cards-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+
+  /* Cards */
+  .card {
+    width: 300px;
+    background: linear-gradient(145deg, #1f1f2e, #2a2a40);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    perspective: 1000px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeIn 0.8s forwards;
+  }
+
+  body.light .card { background: linear-gradient(145deg, #fff, #e6e6ff); color: #111; }
+
+  .card:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(5deg) scale(1.05);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+  }
+
+  /* Card Content */
+  .title { font-size: 28px; font-weight: 700; margin-bottom: 15px; }
+  .price { font-size: 22px; color: #00ffcc; margin-bottom: 20px; font-weight: 600; }
+  body.light .price { color: #007bff; }
+
+  ul.features {
+    list-style: none;
+    margin-bottom: 25px;
+  }
+  ul.features li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 16px;
+  }
+  body.light ul.features li { border-color: #ccc; }
+
+  /* Buttons */
+  .btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255,75,43,0.6);
+    transition: all 0.3s ease;
+  }
+  .btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(255,75,43,0.9);
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media(max-width: 1000px){ .card { width: 45%; } }
+  @media(max-width: 600px){ .card { width: 90%; } }
+
+</style>
+</head>
+<body>
+
+<button class="toggle-theme">Toggle Theme</button>
+
+<div id="cards-container"></div>
+
+<script>
+  const products = [
+    { title: "Basic Plan", price: "$9.99 / month", features: ["1 GB Storage", "Basic Support", "All Core Features"] },
+    { title: "Pro Plan", price: "$19.99 / month", features: ["10 GB Storage", "Priority Support", "Advanced Features"] },
+    { title: "Enterprise Plan", price: "$49.99 / month", features: ["Unlimited Storage", "24/7 Support", "All Features"] }
+  ];
+
+  const container = document.getElementById("cards-container");
+
+  products.forEach((product, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.animationDelay = `${i * 0.2}s`;
+    card.innerHTML = `
+      <h2 class="title">${product.title}</h2>
+      <p class="price">${product.price}</p>
+      <ul class="features">
+        ${product.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <button class="btn">Start Trial</button>
+    `;
+    container.appendChild(card);
+  });
+
+  // Theme toggle
+  document.querySelector(".toggle-theme").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+  });
+</script>
+
+</body>
+</html>
